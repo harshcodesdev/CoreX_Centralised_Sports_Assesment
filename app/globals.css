@@ -1,37 +1,47 @@
 @import "tailwindcss";
 
 :root {
-  /* Core Brand Colors - Green Theme */
-  --primary: #10b981; /* emerald-500 */
-  --primary-dark: #059669; /* emerald-600 */
-  --primary-light: #34d399; /* emerald-400 */
-  --primary-50: #ecfdf5; /* emerald-50 */
-  --primary-100: #d1fae5; /* emerald-100 */
+  /* Dark Theme - Exact colors from your guide */
+  --color-bg-900: #161616;
+  --color-bg-800: #191A17;
+  --color-hero-mid: #282B22;
+  --color-olive-deep: #3B442C;
+  --color-olive-strong: #5D732A;
+  --color-primary: #CAF554;
+  --color-primary-variant: #BCEE45;
+  --color-primary-glow: #D8FD61;
+  --color-badge-cyan: #00B8DB;
+  --color-muted: #9B9B99;
+  --color-muted-cool: #99A1AF;
+  --color-graph-green: #73A914;
+  --color-white: #FFFFFF;
   
-  /* Background & Surface */
-  --background: #ffffff;
-  --surface: #f8fafc; /* slate-50 */
-  --surface-dark: #f1f5f9; /* slate-100 */
-  --card: #ffffff;
+  /* Mapped to semantic names */
+  --background: var(--color-bg-900);
+  --surface: var(--color-bg-800);
+  --surface-dark: var(--color-hero-mid);
+  --card: var(--color-bg-800);
   
-  /* Text Colors */
-  --foreground: #0f172a; /* slate-900 */
-  --muted: #64748b; /* slate-500 */
-  --muted-light: #94a3b8; /* slate-400 */
+  --primary: var(--color-primary);
+  --primary-dark: var(--color-primary-variant);
+  --primary-light: var(--color-primary-glow);
+  --primary-50: rgba(202, 245, 84, 0.06);
+  --primary-100: rgba(202, 245, 84, 0.12);
   
-  /* Status Colors */
-  --success: #10b981; /* emerald-500 */
-  --warning: #f59e0b; /* amber-500 */
-  --error: #ef4444; /* red-500 */
-  --info: #3b82f6; /* blue-500 */
+  --foreground: var(--color-white);
+  --muted: var(--color-muted);
+  --muted-light: var(--color-muted-cool);
   
-  /* Border & Divider */
-  --border: #e2e8f0; /* slate-200 */
-  --border-light: #f1f5f9; /* slate-100 */
+  --success: var(--color-graph-green);
+  --warning: #f59e0b;
+  --error: #ef4444;
+  --info: var(--color-badge-cyan);
   
-  /* Shadow */
-  --shadow: rgba(15, 23, 42, 0.1);
-  --shadow-lg: rgba(15, 23, 42, 0.15);
+  --border: rgba(255, 255, 255, 0.06);
+  --border-light: rgba(255, 255, 255, 0.12);
+  
+  --shadow: rgba(0, 0, 0, 0.6);
+  --shadow-lg: rgba(0, 0, 0, 0.8);
 }
 
 @theme inline {
@@ -62,25 +72,6 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0f172a; /* slate-900 */
-    --surface: #1e293b; /* slate-800 */
-    --surface-dark: #334155; /* slate-700 */
-    --card: #1e293b; /* slate-800 */
-    
-    --foreground: #f8fafc; /* slate-50 */
-    --muted: #94a3b8; /* slate-400 */
-    --muted-light: #64748b; /* slate-500 */
-    
-    --border: #334155; /* slate-700 */
-    --border-light: #475569; /* slate-600 */
-    
-    --shadow: rgba(0, 0, 0, 0.3);
-    --shadow-lg: rgba(0, 0, 0, 0.4);
-  }
-}
-
 * {
   box-sizing: border-box;
 }
@@ -101,16 +92,16 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--surface);
+  background: var(--color-bg-900);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--muted-light);
+  background: var(--color-olive-deep);
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--muted);
+  background: var(--color-olive-strong);
 }
 
 /* Mobile Touch Optimizations */

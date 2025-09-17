@@ -15,11 +15,17 @@ export default function LandingPage() {
   if (!mounted) return null
 
   return (
-    <div className="flex-1 bg-gradient-to-br from-primary-50 via-background to-primary-50/30">
+    <div className="flex-1 bg-background">
       {/* Hero Section */}
       <div className="relative overflow-hidden">
-        {/* Background Pattern */}
-        <div className="absolute inset-0 bg-grid-pattern opacity-5" />
+        {/* Hero Background - Following your CSS guide */}
+        <div className="absolute inset-0">
+          <div className="absolute inset-0 bg-gradient-to-b from-surface via-surface-dark/70 to-background" />
+          <div className="absolute inset-0 bg-gradient-to-br from-primary/6 via-transparent to-transparent" 
+               style={{ 
+                 background: 'radial-gradient(600px 380px at 28% 42%, rgba(202,245,84,0.06) 0%, rgba(202,245,84,0.03) 18%, transparent 45%)'
+               }} />
+        </div>
         
         <div className="relative px-6 pt-16 pb-8">
           <motion.div
@@ -71,7 +77,7 @@ export default function LandingPage() {
                 <motion.button
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
-                  className="w-full sm:w-auto bg-primary hover:bg-primary-dark text-white font-semibold py-4 px-8 rounded-2xl flex items-center justify-center gap-2 shadow-lg shadow-primary/25 transition-all duration-200"
+                  className="w-full sm:w-auto bg-primary hover:bg-primary-dark text-black font-semibold py-4 px-8 rounded-2xl flex items-center justify-center gap-2 shadow-lg shadow-primary/25 transition-all duration-200"
                 >
                   Get Started Free
                   <ArrowRight className="w-5 h-5" />
@@ -92,7 +98,7 @@ export default function LandingPage() {
       </div>
 
       {/* Features Section */}
-      <div className="px-6 py-12 bg-card">
+      <div className="px-6 py-12 bg-surface/50">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -131,7 +137,7 @@ export default function LandingPage() {
       </div>
 
       {/* Stats Section */}
-      <div className="px-6 py-12 bg-primary-50/50">
+      <div className="px-6 py-12 bg-surface-dark/30">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -176,7 +182,7 @@ export default function LandingPage() {
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="bg-white text-primary font-bold py-4 px-8 rounded-2xl hover:bg-primary-50 transition-all duration-200 shadow-lg"
+              className="bg-primary text-black font-bold py-4 px-8 rounded-2xl hover:bg-primary-dark transition-all duration-200 shadow-lg"
             >
               Start Your Journey
             </motion.button>

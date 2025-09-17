@@ -11,7 +11,7 @@ import Link from 'next/link'
 import { useState, useRef } from 'react'
 import { useParams } from 'next/navigation'
 import toast from 'react-hot-toast'
-import { storage, generateMockStats, type AssessmentSession } from '@/lib/utils'
+import { storage, generateMockStats, type AssessmentSession, type User } from '@/lib/utils'
 
 const assessmentData = {
   'push-ups': {
@@ -82,9 +82,10 @@ export default function AssessmentDetailPage() {
     setProcessingProgress(0)
     
     // Create session record
+    const currentUser = storage.get<User>('currentUser')
     const session: AssessmentSession = {
       id: Date.now().toString(),
-      userId: storage.get('currentUser')?.id || 'unknown',
+      userId: currentUser?.id || 'unknown',
       assessmentType: assessmentId,
       status: 'processing',
       createdAt: new Date().toISOString()
