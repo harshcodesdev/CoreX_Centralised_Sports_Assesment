@@ -1,103 +1,234 @@
-import Image from "next/image";
+'use client'
+
+import { motion } from 'framer-motion'
+import { ArrowRight, Shield, Activity, Trophy, Users, Zap, Target } from 'lucide-react'
+import Link from 'next/link'
+import { useEffect, useState } from 'react'
 
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+  const [mounted, setMounted] = useState(false)
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+  useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  if (!mounted) return null
+
+  return (
+    <div className="flex-1 bg-gradient-to-br from-primary-50 via-background to-primary-50/30">
+      {/* Hero Section */}
+      <div className="relative overflow-hidden">
+        {/* Background Pattern */}
+        <div className="absolute inset-0 bg-grid-pattern opacity-5" />
+        
+        <div className="relative px-6 pt-16 pb-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="text-center space-y-6"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+            {/* Logo */}
+            <motion.div
+              initial={{ scale: 0.8, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ delay: 0.2, duration: 0.6 }}
+              className="flex items-center justify-center space-x-3"
+            >
+              <div className="w-12 h-12 bg-primary rounded-xl flex items-center justify-center">
+                <Target className="w-7 h-7 text-white" />
+              </div>
+              <div className="text-left">
+                <h1 className="text-2xl font-bold text-foreground">CoreX</h1>
+                <p className="text-sm text-muted -mt-1">AI Performance Analysis</p>
+              </div>
+            </motion.div>
+
+            {/* Main Heading */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.4, duration: 0.6 }}
+              className="space-y-4"
+            >
+              <h2 className="text-4xl md:text-5xl font-bold text-foreground leading-tight">
+                AI-Powered Athlete
+                <span className="text-primary block">Performance Analysis</span>
+              </h2>
+              <p className="text-lg text-muted max-w-md mx-auto leading-relaxed">
+                Transform your training with AI-powered analysis. Get instant feedback, track progress, and reach your peak performance.
+              </p>
+            </motion.div>
+
+            {/* CTA Buttons */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.6, duration: 0.6 }}
+              className="flex flex-col sm:flex-row gap-4 justify-center pt-4"
+            >
+              <Link href="/onboarding">
+                <motion.button
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  className="w-full sm:w-auto bg-primary hover:bg-primary-dark text-white font-semibold py-4 px-8 rounded-2xl flex items-center justify-center gap-2 shadow-lg shadow-primary/25 transition-all duration-200"
+                >
+                  Get Started Free
+                  <ArrowRight className="w-5 h-5" />
+                </motion.button>
+              </Link>
+              <Link href="/sai-dashboard">
+                <motion.button
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  className="w-full sm:w-auto bg-card border border-border text-foreground font-semibold py-4 px-8 rounded-2xl hover:bg-surface transition-all duration-200"
+                >
+                  SAI Dashboard
+                </motion.button>
+              </Link>
+            </motion.div>
+          </motion.div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
+      </div>
+
+      {/* Features Section */}
+      <div className="px-6 py-12 bg-card">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          viewport={{ once: true }}
+          className="space-y-8"
         >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
+          <div className="text-center space-y-3">
+            <h3 className="text-2xl font-bold text-foreground">Powerful Features</h3>
+            <p className="text-muted">Everything you need for comprehensive athlete analysis</p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {features.map((feature, index) => (
+              <motion.div
+                key={feature.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.1, duration: 0.6 }}
+                viewport={{ once: true }}
+                className="bg-background p-6 rounded-2xl border border-border hover:shadow-lg hover:shadow-primary/10 transition-all duration-300"
+              >
+                <div className="flex items-start space-x-4">
+                  <div className={`p-3 rounded-xl ${feature.color}`}>
+                    <feature.icon className="w-6 h-6 text-white" />
+                  </div>
+                  <div className="flex-1">
+                    <h4 className="font-semibold text-foreground mb-2">{feature.title}</h4>
+                    <p className="text-sm text-muted leading-relaxed">{feature.description}</p>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
+      </div>
+
+      {/* Stats Section */}
+      <div className="px-6 py-12 bg-primary-50/50">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          viewport={{ once: true }}
+          className="text-center space-y-8"
         >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
+          <h3 className="text-2xl font-bold text-foreground">Trusted by Athletes Across India</h3>
+          
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
+            {stats.map((stat, index) => (
+              <motion.div
+                key={stat.label}
+                initial={{ scale: 0.8, opacity: 0 }}
+                whileInView={{ scale: 1, opacity: 1 }}
+                transition={{ delay: index * 0.1, duration: 0.6 }}
+                viewport={{ once: true }}
+                className="text-center space-y-2"
+              >
+                <div className="text-3xl font-bold text-primary">{stat.value}</div>
+                <div className="text-sm text-muted font-medium">{stat.label}</div>
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
+      </div>
+
+      {/* CTA Section */}
+      <div className="px-6 py-16 bg-gradient-to-r from-primary to-primary-dark">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          viewport={{ once: true }}
+          className="text-center space-y-6 text-white"
         >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+          <h3 className="text-3xl font-bold">Ready to Elevate Your Performance?</h3>
+          <p className="text-primary-100 max-w-md mx-auto">
+            Join thousands of athletes already using CoreX to reach their peak performance
+          </p>
+          <Link href="/onboarding">
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="bg-white text-primary font-bold py-4 px-8 rounded-2xl hover:bg-primary-50 transition-all duration-200 shadow-lg"
+            >
+              Start Your Journey
+            </motion.button>
+          </Link>
+        </motion.div>
+      </div>
     </div>
-  );
+  )
 }
+
+const features = [
+  {
+    icon: Shield,
+    title: 'Secure KYC Verification',
+    description: 'Aadhaar-based verification through DigiLocker for secure athlete onboarding',
+    color: 'bg-blue-500'
+  },
+  {
+    icon: Activity,
+    title: 'AI Video Analysis',
+    description: 'Advanced computer vision analyzes your form, technique, and performance metrics',
+    color: 'bg-primary'
+  },
+  {
+    icon: Trophy,
+    title: 'Performance Tracking',
+    description: 'Track your progress across multiple sports and assessment types',
+    color: 'bg-amber-500'
+  },
+  {
+    icon: Users,
+    title: 'Talent Discovery',
+    description: 'Help SAI identify and nurture talent from across India',
+    color: 'bg-purple-500'
+  },
+  {
+    icon: Zap,
+    title: 'Instant Feedback',
+    description: 'Get real-time feedback and improvement suggestions',
+    color: 'bg-orange-500'
+  },
+  {
+    icon: Target,
+    title: 'Precision Analysis',
+    description: 'Detailed biomechanical analysis for optimal performance',
+    color: 'bg-red-500'
+  }
+]
+
+const stats = [
+  { value: '10K+', label: 'Athletes' },
+  { value: '50K+', label: 'Assessments' },
+  { value: '95%', label: 'Accuracy' },
+  { value: '28', label: 'States' }
+]
