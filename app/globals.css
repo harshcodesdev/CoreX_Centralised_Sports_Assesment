@@ -7,8 +7,8 @@
   --color-hero-mid: #282B22;
   --color-olive-deep: #3B442C;
   --color-olive-strong: #5D732A;
-  --color-primary: #CAF554;
-  --color-primary-variant: #BCEE45;
+  --color-primary: #badd5a;
+  --color-primary-variant: #a9de2d;
   --color-primary-glow: #D8FD61;
   --color-badge-cyan: #00B8DB;
   --color-muted: #9B9B99;
@@ -147,3 +147,24 @@ body {
 .animate-pulse {
   animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
+
+/* Text stroke utilities for better contrast on neon backgrounds */
+/* .text-stroke-sm {
+  text-shadow: 
+    -1px -1px 0 #000,
+    1px -1px 0 #000,
+    -1px 1px 0 #000,
+    1px 1px 0 #000;
+}
+
+.text-stroke-md {
+  text-shadow: 
+    -2px -2px 0 #000,
+    2px -2px 0 #000,
+    -2px 2px 0 #000,
+    2px 2px 0 #000,
+    -1px 0 0 #000,
+    1px 0 0 #000,
+    0 -1px 0 #000,
+    0 1px 0 #000;
+} */

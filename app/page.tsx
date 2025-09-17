@@ -144,23 +144,9 @@ export default function Home() {
 
         {/* Navigation - Minimal */}
         <div className="p-6 space-y-6">
-          <div className="flex items-center space-x-3">
-            <motion.button
-              onClick={prevStep}
-              disabled={isFirstStep}
-              whileHover={{ scale: isFirstStep ? 1 : 1.05 }}
-              whileTap={{ scale: isFirstStep ? 1 : 0.95 }}
-              className={`w-12 h-12 rounded-xl flex items-center justify-center transition-all ${
-                isFirstStep 
-                  ? 'bg-surface/50 text-muted cursor-not-allowed' 
-                  : 'bg-surface text-foreground hover:bg-surface-dark'
-              }`}
-            >
-              <ArrowLeft className="w-5 h-5" />
-            </motion.button>
-
+          <div className="flex items-center">
             {isLastStep ? (
-              <Link href="/onboarding" className="flex-1">
+              <Link href="/onboarding" className="w-full">
                 <motion.button
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
@@ -174,7 +160,7 @@ export default function Home() {
                 onClick={nextStep}
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="flex-1 bg-primary hover:bg-primary-dark text-black font-semibold py-4 px-6 rounded-xl transition-all duration-200"
+                className="w-full bg-primary hover:bg-primary-dark text-black font-semibold py-4 px-6 rounded-xl transition-all duration-200"
               >
                 Next
               </motion.button>

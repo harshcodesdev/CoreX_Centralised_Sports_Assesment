@@ -135,10 +135,10 @@ export default function ProfilePage() {
         <h3 className="text-lg font-semibold text-foreground">Personal Information</h3>
         
         <div className="space-y-4">
-          <div className="flex items-center space-x-3">
-            <Mail className="w-5 h-5 text-muted" />
-            <div>
-              <div className="font-medium text-foreground">{user.email}</div>
+          <div className="flex items-start space-x-3">
+            <Mail className="w-5 h-5 text-muted mt-0.5 flex-shrink-0" />
+            <div className="flex-1 min-w-0">
+              <div className="font-medium text-foreground break-all">{user.email}</div>
               <div className="text-sm text-muted">Email Address</div>
             </div>
           </div>

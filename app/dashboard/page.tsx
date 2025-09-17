@@ -87,10 +87,10 @@ export default function DashboardPage() {
       >
         <div className="flex items-center justify-between">
           <div className="space-y-2">
-            <h2 className="text-2xl font-bold">
+            <h2 className="text-2xl font-bold text-stroke-sm">
               Welcome back, {user?.name?.split(' ')[0] || 'Athlete'}!
             </h2>
-            <p className="text-primary-100">
+            <p className="text-primary-100 text-stroke-sm">
               Ready to push your limits today?
             </p>
           </div>
@@ -101,12 +101,12 @@ export default function DashboardPage() {
         
         <div className="mt-6 grid grid-cols-2 gap-4">
           <div className="bg-white/10 rounded-2xl p-4">
-            <div className="text-2xl font-bold">{stats.totalSessions}</div>
-            <div className="text-sm text-primary-100">Total Sessions</div>
+            <div className="text-2xl font-bold text-stroke-sm">{stats.totalSessions}</div>
+            <div className="text-sm text-primary-100 text-stroke-sm">Total Sessions</div>
           </div>
           <div className="bg-white/10 rounded-2xl p-4">
-            <div className="text-2xl font-bold">{stats.avgScore}%</div>
-            <div className="text-sm text-primary-100">Avg Score</div>
+            <div className="text-2xl font-bold text-stroke-sm">{stats.avgScore}%</div>
+            <div className="text-sm text-primary-100 text-stroke-sm">Avg Score</div>
           </div>
         </div>
       </motion.div>
@@ -125,7 +125,7 @@ export default function DashboardPage() {
             <motion.div
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
-              className="bg-card border border-border rounded-2xl p-6 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300"
+              className="bg-surface border border-border-light rounded-2xl p-6 hover:shadow-lg hover:shadow-primary/20 hover:border-primary/30 transition-all duration-300"
             >
               <div className="w-12 h-12 bg-primary rounded-xl flex items-center justify-center mb-4">
                 <Play className="w-6 h-6 text-white" />
@@ -141,7 +141,7 @@ export default function DashboardPage() {
             <motion.div
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
-              className="bg-card border border-border rounded-2xl p-6 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300"
+              className="bg-surface border border-border-light rounded-2xl p-6 hover:shadow-lg hover:shadow-primary/20 hover:border-primary/30 transition-all duration-300"
             >
               <div className="w-12 h-12 bg-amber-500 rounded-xl flex items-center justify-center mb-4">
                 <TrendingUp className="w-6 h-6 text-white" />
@@ -242,7 +242,7 @@ export default function DashboardPage() {
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 1 + index * 0.1, duration: 0.6 }}
-                className="bg-card border border-border rounded-2xl p-4"
+                className="bg-surface border border-border-light rounded-2xl p-4"
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center space-x-3">
@@ -288,7 +288,7 @@ export default function DashboardPage() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 1.2, duration: 0.6 }}
-        className="bg-card border border-border rounded-2xl p-6"
+        className="bg-surface border border-border-light rounded-2xl p-6"
       >
         <h3 className="text-lg font-bold text-foreground mb-4">Performance Overview</h3>
         
