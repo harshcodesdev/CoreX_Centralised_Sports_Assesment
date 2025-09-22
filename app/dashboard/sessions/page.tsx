@@ -28,7 +28,7 @@ export default function SessionsPage() {
     // Apply search filter
     if (searchTerm) {
       filtered = filtered.filter(session => 
-        session.assessmentType.toLowerCase().includes(searchTerm.toLowerCase())
+        session.assessmentType && session.assessmentType.toLowerCase().includes(searchTerm.toLowerCase())
       )
     }
 
@@ -203,16 +203,16 @@ export default function SessionsPage() {
                   
                   <div className="space-y-1">
                     <h4 className="font-semibold text-foreground capitalize">
-                      {session.assessmentType.replace('-', ' ')} Assessment
+                      {session.assessmentType ? session.assessmentType.replace('-', ' ') : 'Unknown'} Assessment
                     </h4>
                     <div className="flex items-center space-x-4 text-sm text-muted">
                       <span className="flex items-center gap-1">
                         <Calendar className="w-4 h-4" />
-                        {formatDate(session.createdAt)}
+                        {formatDate(session.completedAt || session.createdAt)}
                       </span>
                       <span className="flex items-center gap-1">
                         <Clock className="w-4 h-4" />
-                        {formatTime(session.createdAt)}
+                        {formatTime(session.completedAt || session.createdAt)}
                       </span>
                     </div>
                   </div>
@@ -224,8 +224,8 @@ export default function SessionsPage() {
                       {session.stats.overall_score}%
                     </div>
                   )}
-                  <div className={`px-3 py-1 text-xs font-medium rounded-full border ${getStatusColor(session.status)}`}>
-                    {session.status.charAt(0).toUpperCase() + session.status.slice(1)}
+                  <div className={`px-3 py-1 text-xs font-medium rounded-full border ${getStatusColor(session.status || 'completed')}`}>
+                    {session.status ? session.status.charAt(0).toUpperCase() + session.status.slice(1) : 'Completed'}
                   </div>
                 </div>
               </div>

@@ -7,7 +7,6 @@ import { useState, useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
-import toast from 'react-hot-toast'
 import { storage, calculateBMI, getBMICategory, type BodyMeasurements } from '@/lib/utils'
 
 const measurementsSchema = z.object({
@@ -54,7 +53,6 @@ export default function MeasurementsPage() {
     const user = storage.get('currentUser')
     if (user) {
       storage.set('currentUser', { ...user, bodyMeasurements: measurements })
-      toast.success('Body measurements saved successfully!')
       
       setTimeout(() => {
         setIsLoading(false)

@@ -7,7 +7,6 @@ import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
-import toast from 'react-hot-toast'
 import { storage } from '@/lib/utils'
 
 const kycSchema = z.object({
@@ -64,7 +63,6 @@ export default function KYCPage() {
       }
       setStep('success')
       setIsLoading(false)
-      toast.success('KYC verification completed successfully!')
     }, 3000)
   }
 

@@ -193,18 +193,42 @@ export function calculateUserStats(sessions: AssessmentSession[]) {
 }
 
 // Format utilities
-export function formatDate(date: string | Date): string {
-  return new Intl.DateTimeFormat('en-IN', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric'
-  }).format(new Date(date))
+export function formatDate(date: string | Date | undefined): string {
+  if (!date) return 'N/A'
+  
+  try {
+    const parsedDate = new Date(date)
+    if (isNaN(parsedDate.getTime())) {
+      return 'Invalid Date'
+    }
+    
+    return new Intl.DateTimeFormat('en-IN', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric'
+    }).format(parsedDate)
+  } catch (error) {
+    console.error('Error formatting date:', error)
+    return 'Invalid Date'
+  }
 }
 
-export function formatTime(date: string | Date): string {
-  return new Intl.DateTimeFormat('en-IN', {
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: true
-  }).format(new Date(date))
+export function formatTime(date: string | Date | undefined): string {
+  if (!date) return 'N/A'
+  
+  try {
+    const parsedDate = new Date(date)
+    if (isNaN(parsedDate.getTime())) {
+      return 'Invalid Time'
+    }
+    
+    return new Intl.DateTimeFormat('en-IN', {
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: true
+    }).format(parsedDate)
+  } catch (error) {
+    console.error('Error formatting time:', error)
+    return 'Invalid Time'
+  }
 }

@@ -1,14 +1,14 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Home, Activity, Trophy, User, Play } from 'lucide-react'
+import { Home, Activity, Trophy, User, Play, MessageSquare } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
 const navItems = [
   { href: '/dashboard', icon: Home, label: 'Home' },
   { href: '/dashboard/assessments', icon: Activity, label: 'Assessments' },
-  { href: '/dashboard/sessions', icon: Play, label: 'Sessions' },
+  { href: '/dashboard/feedback', icon: MessageSquare, label: 'Feedback' },
   { href: '/dashboard/progress', icon: Trophy, label: 'Progress' },
   { href: '/dashboard/profile', icon: User, label: 'Profile' },
 ]

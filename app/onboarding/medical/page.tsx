@@ -7,7 +7,6 @@ import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
-import toast from 'react-hot-toast'
 import { storage, type MedicalRecord } from '@/lib/utils'
 
 const medicalRecordSchema = z.object({
@@ -37,7 +36,6 @@ export default function MedicalPage() {
     setMedicalRecords(prev => [...prev, newRecord])
     reset()
     setShowAddForm(false)
-    toast.success('Medical record added successfully!')
   }
 
   const removeRecord = (id: string) => {
@@ -55,7 +53,6 @@ export default function MedicalPage() {
         medicalRecords,
         onboardingComplete: true 
       })
-      toast.success('Onboarding completed successfully!')
       
       setTimeout(() => {
         setIsLoading(false)

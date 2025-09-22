@@ -1,10 +1,10 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Activity, Play, Trophy, TrendingUp, Calendar, ArrowRight, Zap, Target, Medal, Clock } from 'lucide-react'
+import { Activity, Play, Trophy, TrendingUp, Calendar, ArrowRight, Zap, Target, Medal, Clock, MessageSquare, Video } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
-import { storage, type User, type AssessmentSession, calculateUserStats } from '@/lib/utils'
+import { storage, type User, type AssessmentSession, calculateUserStats, formatDate } from '@/lib/utils'
 
 export default function DashboardPage() {
   const [user, setUser] = useState<User | null>(null)
@@ -83,30 +83,34 @@ export default function DashboardPage() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
-        className="bg-gradient-to-r from-primary to-primary-dark rounded-3xl p-6 text-white"
+        className="bg-surface border border-border-light rounded-3xl p-6 relative overflow-hidden"
       >
-        <div className="flex items-center justify-between">
+        {/* Subtle neon accent */}
+        <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-transparent to-transparent" />
+        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
+        
+        <div className="relative flex items-center justify-between">
           <div className="space-y-2">
-            <h2 className="text-2xl font-bold text-stroke-sm">
+            <h2 className="text-2xl font-bold text-foreground">
               Welcome back, {user?.name?.split(' ')[0] || 'Athlete'}!
             </h2>
-            <p className="text-primary-100 text-stroke-sm">
+            <p className="text-muted">
               Ready to push your limits today?
             </p>
           </div>
-          <div className="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center">
-            <Trophy className="w-8 h-8 text-white" />
+          <div className="w-16 h-16 bg-primary/10 border border-primary/20 rounded-2xl flex items-center justify-center">
+            <Trophy className="w-8 h-8 text-primary" />
           </div>
         </div>
         
-        <div className="mt-6 grid grid-cols-2 gap-4">
-          <div className="bg-white/10 rounded-2xl p-4">
-            <div className="text-2xl font-bold text-stroke-sm">{stats.totalSessions}</div>
-            <div className="text-sm text-primary-100 text-stroke-sm">Total Sessions</div>
+        <div className="relative mt-6 grid grid-cols-2 gap-4">
+          <div className="bg-surface-dark/50 border border-border rounded-2xl p-4">
+            <div className="text-2xl font-bold text-foreground">{stats.totalSessions}</div>
+            <div className="text-sm text-muted">Total Sessions</div>
           </div>
-          <div className="bg-white/10 rounded-2xl p-4">
-            <div className="text-2xl font-bold text-stroke-sm">{stats.avgScore}%</div>
-            <div className="text-sm text-primary-100 text-stroke-sm">Avg Score</div>
+          <div className="bg-surface-dark/50 border border-border rounded-2xl p-4">
+            <div className="text-2xl font-bold text-foreground">{stats.avgScore}%</div>
+            <div className="text-sm text-muted">Avg Score</div>
           </div>
         </div>
       </motion.div>
@@ -120,36 +124,65 @@ export default function DashboardPage() {
       >
         <h3 className="text-xl font-bold text-foreground">Quick Start</h3>
         
-        <div className="grid grid-cols-2 gap-4">
-          <Link href="/dashboard/assessments">
-            <motion.div
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              className="bg-surface border border-border-light rounded-2xl p-6 hover:shadow-lg hover:shadow-primary/20 hover:border-primary/30 transition-all duration-300"
-            >
-              <div className="w-12 h-12 bg-primary rounded-xl flex items-center justify-center mb-4">
-                <Play className="w-6 h-6 text-white" />
-              </div>
-              <h4 className="font-semibold text-foreground mb-2">Start Assessment</h4>
-              <p className="text-sm text-muted leading-relaxed">
-                Begin a new performance evaluation
-              </p>
-            </motion.div>
-          </Link>
+        <div className="space-y-4">
+          <div className="grid grid-cols-2 gap-4">
+            <Link href="/dashboard/assessments">
+              <motion.div
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                className="bg-surface border border-border-light rounded-2xl p-6 hover:shadow-lg hover:shadow-primary/20 hover:border-primary/30 transition-all duration-300"
+              >
+                <div className="w-12 h-12 bg-primary rounded-xl flex items-center justify-center mb-4">
+                  <Play className="w-6 h-6 text-black" />
+                </div>
+                <h4 className="font-semibold text-foreground mb-2">Start Assessment</h4>
+                <p className="text-sm text-muted leading-relaxed">
+                  Begin a new performance evaluation
+                </p>
+              </motion.div>
+            </Link>
 
-          <Link href="/dashboard/progress">
+            <Link href="/dashboard/feedback">
+              <motion.div
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                className="bg-surface border border-border-light rounded-2xl p-6 hover:shadow-lg hover:shadow-primary/20 hover:border-primary/30 transition-all duration-300"
+              >
+                <div className="w-12 h-12 bg-info rounded-xl flex items-center justify-center mb-4">
+                  <MessageSquare className="w-6 h-6 text-white" />
+                </div>
+                <h4 className="font-semibold text-foreground mb-2">AI Feedback</h4>
+                <p className="text-sm text-muted leading-relaxed">
+                  Get personalized video feedback
+                </p>
+              </motion.div>
+            </Link>
+          </div>
+
+          {/* Real-time Analysis - Featured */}
+          <Link href="/dashboard/realtime">
             <motion.div
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              className="bg-surface border border-border-light rounded-2xl p-6 hover:shadow-lg hover:shadow-primary/20 hover:border-primary/30 transition-all duration-300"
+              whileHover={{ scale: 1.01 }}
+              whileTap={{ scale: 0.99 }}
+              className="bg-gradient-to-r from-primary/10 via-primary/5 to-transparent border border-primary/30 rounded-2xl p-6 hover:shadow-lg hover:shadow-primary/20 transition-all duration-300"
             >
-              <div className="w-12 h-12 bg-amber-500 rounded-xl flex items-center justify-center mb-4">
-                <TrendingUp className="w-6 h-6 text-white" />
+              <div className="flex items-center space-x-4">
+                <div className="w-14 h-14 bg-primary rounded-2xl flex items-center justify-center">
+                  <Video className="w-7 h-7 text-black" />
+                </div>
+                <div className="flex-1">
+                  <div className="flex items-center gap-2 mb-2">
+                    <h4 className="font-bold text-foreground">Real-time Analysis</h4>
+                    <div className="px-2 py-1 bg-primary/20 text-primary text-xs font-medium rounded-full">
+                      LIVE
+                    </div>
+                  </div>
+                  <p className="text-sm text-muted leading-relaxed">
+                    Live camera feed with AI pose tracking and instant form feedback
+                  </p>
+                </div>
+                <ArrowRight className="w-5 h-5 text-muted" />
               </div>
-              <h4 className="font-semibold text-foreground mb-2">View Progress</h4>
-              <p className="text-sm text-muted leading-relaxed">
-                Track your improvement over time
-              </p>
             </motion.div>
           </Link>
         </div>
@@ -254,10 +287,10 @@ export default function DashboardPage() {
                     </div>
                     <div>
                       <h4 className="font-medium text-foreground capitalize">
-                        {session.assessmentType.replace('-', ' ')}
+                        {session.assessmentType ? session.assessmentType.replace('-', ' ') : 'Unknown'}
                       </h4>
                       <p className="text-sm text-muted">
-                        {new Date(session.createdAt).toLocaleDateString('en-IN')}
+                        {formatDate(session.completedAt || session.createdAt)}
                       </p>
                     </div>
                   </div>

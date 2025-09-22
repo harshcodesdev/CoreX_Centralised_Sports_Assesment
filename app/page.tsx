@@ -1,9 +1,13 @@
 'use client'
 
 import { motion, AnimatePresence } from 'framer-motion'
-import { ArrowRight, ArrowLeft, Target, Play, Trophy, Activity } from 'lucide-react'
+import { ArrowRight, ArrowLeft, Target, Play, Trophy, Activity, Camera } from 'lucide-react'
 import Link from 'next/link'
 import { useState, useEffect } from 'react'
+import { useRouter } from 'next/navigation'
+import { storage } from '@/lib/utils'
+import { usePermissions } from '@/contexts/PermissionsContext'
+import { MobileService } from '@/lib/mobile'
 
 const onboardingSteps = [
   {
@@ -43,12 +47,51 @@ const onboardingSteps = [
 export default function Home() {
   const [currentStep, setCurrentStep] = useState(0)
   const [mounted, setMounted] = useState(false)
+  const [isCheckingUser, setIsCheckingUser] = useState(true)
+  const router = useRouter()
+  const { permissions, requestPermissions, isLoading: permissionsLoading } = usePermissions()
 
   useEffect(() => {
     setMounted(true)
+    checkExistingUser()
   }, [])
 
-  if (!mounted) return null
+  const checkExistingUser = async () => {
+    try {
+      // Check if user data exists
+      const existingUser = storage.get('currentUser')
+      if (existingUser) {
+        // User exists, redirect to dashboard
+        router.replace('/dashboard')
+        return
+      }
+      
+      // No user found, request camera permissions for the app
+      if (!permissionsLoading) {
+        await requestPermissions()
+        // Camera permissions handled silently
+      }
+    } catch (error) {
+      console.error('Error checking user or permissions:', error)
+    } finally {
+      setIsCheckingUser(false)
+      // Hide splash screen when app is ready
+      MobileService.hideSplashScreen()
+    }
+  }
+
+  if (!mounted || isCheckingUser) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="text-center space-y-4">
+          <div className="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center mx-auto">
+            <Camera className="w-6 h-6 text-primary animate-pulse" />
+          </div>
+          <p className="text-muted">Setting up CoreX...</p>
+        </div>
+      </div>
+    )
+  }
 
   const step = onboardingSteps[currentStep]
   const isLastStep = currentStep === onboardingSteps.length - 1
@@ -81,9 +124,9 @@ export default function Home() {
             <span className="font-semibold text-foreground text-lg">CoreX</span>
           </div>
           
-          <Link href="/landing">
+          {/* <Link href="/landing">
             <span className="text-xs text-muted hover:text-muted-light transition-colors">Skip</span>
-          </Link>
+          </Link> */}
         </div>
 
         {/* Progress - Minimal */}
@@ -167,14 +210,6 @@ export default function Home() {
             )}
           </div>
 
-          {/* Bottom Links - Subtle */}
-          <div className="text-center space-y-2">
-            <Link href="/dashboard">
-              <span className="text-xs text-muted hover:text-muted-light transition-colors">
-                Already registered? Dashboard →
-              </span>
-            </Link>
-          </div>
         </div>
 
         {/* Step Indicators - Minimal dots */}

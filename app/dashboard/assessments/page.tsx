@@ -185,38 +185,42 @@ export default function AssessmentsPage() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.4, duration: 0.6 }}
-        className="bg-gradient-to-r from-primary to-primary-dark rounded-3xl p-6 text-white"
+        className="bg-surface border border-border-light rounded-3xl p-6 relative overflow-hidden"
       >
-        <div className="flex items-center justify-between mb-4">
+        {/* Subtle neon accent */}
+        <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-transparent to-transparent" />
+        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
+        
+        <div className="relative flex items-center justify-between mb-4">
           <div className="flex items-center space-x-3">
-            <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
-              <Star className="w-6 h-6 text-white" />
+            <div className="w-12 h-12 bg-primary/10 border border-primary/20 rounded-xl flex items-center justify-center">
+              <Star className="w-6 h-6 text-primary" />
             </div>
             <div>
-              <h3 className="text-xl font-bold">Featured Assessment</h3>
-              <p className="text-primary-100">Most popular this week</p>
+              <h3 className="text-xl font-bold text-foreground">Featured Assessment</h3>
+              <p className="text-muted">Most popular this week</p>
             </div>
           </div>
         </div>
         
-        <div className="bg-white/10 rounded-2xl p-4 mb-4">
+        <div className="relative bg-surface-dark border border-border-light rounded-2xl p-4 mb-4">
           <div className="flex items-center justify-between">
             <div>
-              <h4 className="text-lg font-semibold mb-1">Push-ups Challenge</h4>
-              <p className="text-primary-100 text-sm">Test your upper body strength</p>
+              <h4 className="text-lg font-semibold mb-1 text-foreground">Push-ups Challenge</h4>
+              <p className="text-muted text-sm">Test your upper body strength</p>
             </div>
             <div className="text-right">
-              <div className="text-2xl font-bold">1,250+</div>
-              <div className="text-primary-100 text-sm">Athletes</div>
+              <div className="text-2xl font-bold text-foreground">1,250+</div>
+              <div className="text-muted text-sm">Athletes</div>
             </div>
           </div>
         </div>
         
-        <Link href="/dashboard/assessments/push-ups">
+        <Link href="/dashboard/assessments/push-ups" className="relative">
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
-            className="w-full bg-white text-primary font-semibold py-3 px-6 rounded-2xl flex items-center justify-center gap-2 hover:bg-primary-50 transition-colors"
+            className="w-full bg-primary hover:bg-primary-dark text-black font-semibold py-3 px-6 rounded-2xl flex items-center justify-center gap-2 transition-colors"
           >
             Start Assessment
             <Play className="w-5 h-5" />

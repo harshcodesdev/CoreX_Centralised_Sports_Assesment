@@ -11,7 +11,8 @@ export default function ProgressPage() {
 
   useEffect(() => {
     const userSessions = storage.get<AssessmentSession[]>('userSessions') || []
-    setSessions(userSessions.filter(s => s.status === 'completed'))
+    // Show sessions that are completed or don't have a status (assume completed)
+    setSessions(userSessions.filter(s => !s.status || s.status === 'completed'))
   }, [])
 
   // Calculate progress metrics
@@ -43,7 +44,7 @@ export default function ProgressPage() {
     const breakdown: { [key: string]: { count: number; avgScore: number; bestScore: number } } = {}
     
     sessions.forEach(session => {
-      const type = session.assessmentType
+      const type = session.assessmentType || 'unknown'
       if (!breakdown[type]) {
         breakdown[type] = { count: 0, avgScore: 0, bestScore: 0 }
       }
@@ -162,35 +163,39 @@ export default function ProgressPage() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4, duration: 0.6 }}
-          className="bg-gradient-to-r from-primary to-primary-dark rounded-3xl p-6 text-white"
+          className="bg-surface border border-border-light rounded-3xl p-6 relative overflow-hidden"
         >
-          <div className="flex items-center justify-between mb-4">
+          {/* Subtle neon accent */}
+          <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-transparent to-transparent" />
+          <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
+          
+          <div className="relative flex items-center justify-between mb-4">
             <div>
-              <h3 className="text-xl font-bold">Performance Trend</h3>
-              <p className="text-primary-100">Recent vs Previous Sessions</p>
+              <h3 className="text-xl font-bold text-foreground">Performance Trend</h3>
+              <p className="text-muted">Recent vs Previous Sessions</p>
             </div>
-            <div className={`p-3 bg-white/20 rounded-2xl ${getTrendColor(progress.trend)}`}>
+            <div className={`p-3 bg-primary/10 border border-primary/20 rounded-2xl ${getTrendColor(progress.trend)}`}>
               {(() => {
                 const TrendIcon = getTrendIcon(progress.trend)
-                return <TrendIcon className="w-8 h-8 text-white" />
+                return <TrendIcon className="w-8 h-8 text-primary" />
               })()}
             </div>
           </div>
           
-          <div className="grid grid-cols-2 gap-4">
-            <div className="bg-white/10 rounded-2xl p-4">
-              <div className="text-3xl font-bold mb-1">{progress.current}%</div>
-              <div className="text-primary-100 text-sm">Recent Average</div>
+          <div className="relative grid grid-cols-2 gap-4">
+            <div className="bg-surface-dark border border-border-light rounded-2xl p-4">
+              <div className="text-3xl font-bold mb-1 text-foreground">{progress.current}%</div>
+              <div className="text-muted text-sm">Recent Average</div>
             </div>
-            <div className="bg-white/10 rounded-2xl p-4">
-              <div className="text-3xl font-bold mb-1 flex items-center gap-2">
+            <div className="bg-surface-dark border border-border-light rounded-2xl p-4">
+              <div className="text-3xl font-bold mb-1 flex items-center gap-2 text-foreground">
                 {progress.improvement > 0 ? '+' : ''}{progress.improvement}
                 {(() => {
                   const TrendIcon = getTrendIcon(progress.trend)
-                  return <TrendIcon className="w-6 h-6" />
+                  return <TrendIcon className="w-6 h-6 text-primary" />
                 })()}
               </div>
-              <div className="text-primary-100 text-sm">Improvement</div>
+              <div className="text-muted text-sm">Improvement</div>
             </div>
           </div>
         </motion.div>
